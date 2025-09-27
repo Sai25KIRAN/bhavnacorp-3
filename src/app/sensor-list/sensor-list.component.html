@@ -1,0 +1,16 @@
+<div class="container">
+  <h2>Sensors</h2>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{error}}</div>
+
+<ul *ngIf="sensors?.length">
+  <li *ngFor="let s of sensors" (click)="open(s)" style="cursor: pointer; padding: 8px; border-bottom: 1px solid #ddd;">
+    <h4>{{ s.name }}</h4>
+    <p>{{ s.location }}</p>
+  </li>
+</ul>
+
+
+  <div *ngIf="!sensors?.length && !loading">No sensors found.</div>
+</div>

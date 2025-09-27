@@ -1,0 +1,23 @@
+<div class="container">
+  <button routerLink="/">← Back</button>
+  <h2>Sensor Detail</h2>
+
+  <div *ngIf="loadingLatest">Loading latest...</div>
+  <div *ngIf="latest">
+    <p><strong>Latest reading:</strong> {{latest.temperatureC}} °C at {{latest.timestampUtc}}</p>
+  </div>
+
+  <h3>Average temperature</h3>
+  <form [formGroup]="rangeForm" (ngSubmit)="showAverage()">
+    <label>From: <input type="datetime-local" formControlName="from" /></label>
+    <label>To: <input type="datetime-local" formControlName="to" /></label>
+    <button type="submit">Calculate</button>
+  </form>
+
+  <div *ngIf="loadingAvg">Calculating...</div>
+  <div *ngIf="avgResult">
+    <p>Average temperature between {{avgResult.from}} and {{avgResult.to}} is {{avgResult.averageTemperatureC | number:'1.2-2'}} °C</p>
+  </div>
+
+  <div *ngIf="error" class="error">{{error}}</div>
+</div>
